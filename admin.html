@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Venesia Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+.admin { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  background: rgba(0,0,0,0.7);
+  padding: 25px;
+}
+.sidebar button { width: 100%; margin-bottom: 12px; }
+.admin-content { flex: 1; padding: 30px; }
+
+.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.login-box {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-card {
+  width: 350px;
+  padding: 30px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 15px;
+  box-shadow: 0 0 40px cyan;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-box">
+  <div class="login-card">
+    <h2 class="gradient-text">🔐 Admin Login</h2><br>
+    <input id="adminUser" class="input" placeholder="Username">
+    <input id="adminPass" class="input" type="password" placeholder="Password">
+    <button class="btn" onclick="doLogin()">Login</button>
+  </div>
+</div>\
+
+<!-- ADMIN PANEL -->
+<div id="admin" class="admin" style="display:none">
+
+  <div class="sidebar">
+    <h2 class="gradient-text">Venesia Panel</h2>
+    <button class="btn" onclick="showPanel('dashboard')">Dashboard</button>
+    <button class="btn" onclick="showPanel('products')">Shop</button>
+    <button class="btn" onclick="showPanel('scripts')">Scripts</button>
+    <button class="btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="admin-content">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="panel active">
+      <h2 class="gradient-text">📊 Dashboard</h2>
+      <p>Total Products: <b id="pCount">0</b></p>
+      <p>Total Scripts: <b id="sCount">0</b></p>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="products" class="panel">
+      <h2 class="gradient-text">🛒 Shop Products</h2>
+      <input id="pname" class="input" placeholder="Product Name">
+      <input id="pdesc" class="input" placeholder="Description">
+      <button class="btn" onclick="addProduct()">Add Product</button>
+      <ul id="productList"></ul>
+    </div>
+
+    <!-- SCRIPTS -->
+    <div id="scripts" class="panel">
+      <h2 class="gradient-text">💻 Scripts</h2>
+      <input id="sname" class="input" placeholder="Script Name">
+      <input id="stype" class="input" placeholder="Executor / Studio">
+      <input id="surl" class="input" placeholder="Script URL">
+      <button class="btn" onclick="addScript()">Add Script</button>
+      <ul id="scriptList"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG LOGIN ===== */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "venesia123";
+
+/* ELEMENT */
+const loginPage = document.getElementById("loginPage");
+const adminPanel = document.getElementById("admin");
+
+/* ===== LOGIN FUNCTION (FIXED) ===== */
+function doLogin() {
+  const u = document.getElementById("adminUser").value;
+  const p = document.getElementById("adminPass").value;
+
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    localStorage.setItem("adminLogin", "true");
+    openAdmin();
+  } else {
+    alert("Username atau password salah!");
+  }
+}
+
+function openAdmin() {
+  loginPage.style.display = "none";
+  adminPanel.style.display = "flex";
+  loadData();
+}
+
+/* ===== AUTO LOGIN ===== */
+if (localStorage.getItem("adminLogin") === "true") {
+  openAdmin();
+}
+
+function logout() {
+  localStorage.removeItem("adminLogin");
+  location.reload();
+}
+
+
+/* ===== PANEL SWITCH ===== */
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ===== DATA STORAGE ===== */
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let scripts = JSON.parse(localStorage.getItem("scripts")) || [];
+
+/* ===== ADD PRODUCT ===== */
+function addProduct() {
+  products.push({ name: pname.value, desc: pdesc.value });
+  pname.value = pdesc.value = "";
+  save();
+}
+
+/* ===== ADD SCRIPT ===== */
+function addScript() {
+  scripts.push({ name: sname.value, type: stype.value, url: surl.value });
+  sname.value = stype.value = surl.value = "";
+  save();
+}
+
+/* ===== SAVE + REALTIME ===== */
+function save() {
+  localStorage.setItem("products", JSON.stringify(products));
+  localStorage.setItem("scripts", JSON.stringify(scripts));
+  render();
+}
+
+/* ===== RENDER ===== */
+function render() {
+  productList.innerHTML = products.map((p,i)=>
+    `<li>${p.name} - ${p.desc}</li>`
+  ).join("");
+
+  scriptList.innerHTML = scripts.map((s,i)=>
+    `<li>${s.name} (${s.type})</li>`
+  ).join("");
+
+  pCount.innerText = products.length;
+  sCount.innerText = scripts.length;
+}
+
+/* ===== LOAD ===== */
+function loadData() {
+  products = JSON.parse(localStorage.getItem("products")) || [];
+  scripts = JSON.parse(localStorage.getItem("scripts")) || [];
+  render();
+}
+
+/* ===== REALTIME SYNC (TAB) ===== */
+window.addEventListener("storage", () => {
+  loadData();
+});
+</script>
+
+</body>
+</html>

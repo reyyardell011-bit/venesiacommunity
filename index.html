@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Venesia Community</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="cursor"></div>
+
+<nav>
+  <h1>Venesia Community</h1>
+  <div>
+    <button class="btn" onclick="show('home')">Home</button>
+    <button class="btn" onclick="show('script')">Free Script</button>
+    <button class="btn" onclick="show('store')">Store</button>
+    <button class="btn" onclick="show('join')">Join</button>
+    <button class="btn" onclick="location.href='admin.html'">Admin</button>
+  </div>
+</nav>
+
+<section id="home" class="active center">
+  <h1 class="gradient-text">🔥 Welcome to Venesia Community</h1>
+  <p class="gradient-text">
+    Roblox & Roblox Studio Community untuk developer, executor, dan creator.
+  </p>
+</section>
+
+
+<section id="author">
+  <h2 class="gradient-text">👑 Author</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3 class="gradient-text">Owner</h3>
+      <p>Zero</p>
+    </div>
+
+    <div class="card">
+      <h3 class="gradient-text">Admin</h3>
+      <p>Admin Team</p>
+    </div>
+
+    <div class="card">
+      <h3 class="gradient-text">Moderator</h3>
+      <p>Moderator Team</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FREE SCRIPT PAGE -->
+<section id="script">
+  <h2 class="gradient-text">💻 Free Scripts</h2>
+
+  <div class="cards">
+
+    <!-- EXECUTOR -->
+    <div class="card">
+      <h3 class="gradient-text">⚡ Roblox Executor Scripts</h3>
+
+      <p>Auto Walk Script</p>
+      <a href="https://pastebin.com/AUTO_WALK" target="_blank">
+        <button class="script-btn">Get Script</button>
+      </a>
+
+      <p>Auto Farm Script</p>
+      <a href="https://pastebin.com/AUTO_FARM" target="_blank">
+        <button class="script-btn">Get Script</button>
+      </a>
+    </div>
+
+    <!-- STUDIO -->
+    <div class="card">
+      <h3 class="gradient-text">🛠️ Roblox Studio </h3>
+
+      <p>Summit Kit Valuable 1.5 </p>
+      <a href="https://pastebin.com/SUMMIT_KIT" target="_blank">
+        <button class="script-btn">Download</button>
+      </a>
+
+      <p> Summit Kit Terla V4.1 </p>
+      <a href="https://pastebin.com/TERRA_SYSTEM" target="_blank">
+        <button class="script-btn">Download</button>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="store">
+  <h2 class="gradient-text">🛒 Venesia Shop</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3 class="gradient-text">Premium Roblox Script</h3>
+      <p>Script eksklusif & private</p>
+      <button class="order-btn" onclick="alert('Order via Discord')">
+        Order Now
+      </button>
+    </div>
+
+    <div class="card">
+      <h3 class="gradient-text">Map & Model Custom</h3>
+      <p>Map Roblox Studio + Lowpoly</p>
+      <button class="order-btn">
+        Order Now
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="join" class="center">
+  <h2 class="gradient-text">🚀 Join Our Discord</h2>
+  <p class="gradient-text">Gabung dan jadi bagian dari Venesia Community</p>
+  <br>
+  <a href="https://discord.gg/fEnF3yxfQ3" target="_blank">
+    <button class="btn">Join Discord</button>
+  </a>
+</section>
+
+<footer>
+  © 2026 Venesia Community
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll("section").forEach(sec => {
+    sec.classList.remove("active");
+  });
+
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add("active");
+  }
+}
+</script>
+
+<script>
+const trailCount = 12;
+const trails = [];
+
+for (let i = 0; i < trailCount; i++) {
+  const t = document.createElement("div");
+  t.className = "trail";
+  document.body.appendChild(t);
+  trails.push({ el: t, x: 0, y: 0 });
+}
+
+document.addEventListener("mousemove", e => {
+  trails[0].x = e.clientX;
+  trails[0].y = e.clientY;
+});
+
+function animateTrail() {
+  for (let i = trails.length - 1; i > 0; i--) {
+    trails[i].x += (trails[i - 1].x - trails[i].x) * 0.4;
+    trails[i].y += (trails[i - 1].y - trails[i].y) * 0.4;
+  }
+
+  trails.forEach(t => {
+    t.el.style.left = t.x + "px";
+    t.el.style.top = t.y + "px";
+  });
+
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+</script>
+
+<script>
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ===== AUTHOR DATA ===== */
+let authors = JSON.parse(localStorage.getItem("authors")) || {
+  owner: "Zero",
+  admin: "Admin Team",
+  moderator: "Moderator Team"
+};
+
+/* LOAD AUTHOR KE INPUT */
+function loadAuthors() {
+  document.getElementById("ownerName").value = authors.owner;
+  document.getElementById("adminName").value = authors.admin;
+  document.getElementById("modName").value = authors.moderator;
+}
+
+/* UPDATE LOAD DATA */
+function loadData() {
+  products = JSON.parse(localStorage.getItem("products")) || [];
+  scripts  = JSON.parse(localStorage.getItem("scripts")) || [];
+  authors  = JSON.parse(localStorage.getItem("authors")) || authors;
+
+  render();
+  loadAuthors();
+}
+
+/* REALTIME UPDATE */
+window.addEventListener("storage", () => {
+  loadData();
+});
+
+/* CURSOR */
+const cursor = document.querySelector('.cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+/* PARTICLES */
+const bg = document.querySelector('.bg');
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + '%';
+  s.style.animationDuration = 5 + Math.random() * 8 + 's';
+  bg.appendChild(s);
+}
+</script>
+</body>
+</html>
